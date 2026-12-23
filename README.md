@@ -12,11 +12,24 @@ Hand-built static site: plain HTML, CSS and JavaScript, no framework, no build s
 |---|---|
 | `index.html` | All content. Edit text here. |
 | `styles.css` | The visual system. Colour tokens for both themes are at the top. |
-| `main.js` | Scroll reveals, counters, timeline, theme toggle, and the hero oscilloscope. |
+| `main.js` | Baseline behaviour that needs no library: theme, nav, menu, copy-email, the oscilloscope. |
+| `terrain.js` | The hero's signal terrain: stacked waveforms in perspective on a canvas. |
+| `anim.js` | The motion layer: intro, text reveals, pinned horizontal scroll, cursor, marquee. |
+| `vendor/` | GSAP 3.13.0 (ScrollTrigger, SplitText, ScrambleText) and Lenis 1.3.4, self-hosted. |
 | `assets/og.png` | The preview card LinkedIn and others show when the link is shared. |
 | `tools/` | HTML sources for `og.png` and the touch icon, and the script that renders them. |
 
-The hero oscilloscope is a simulated bearing vibration (shaft rotation plus defect impacts ringing a resonance), and the spectrum beneath it is a real radix-2 FFT of the visible signal, computed in the browser every other frame.
+The oscilloscope beside the internships is a simulated bearing vibration, and the spectrum under it is a real radix-2 FFT of the visible signal, computed in the browser.
+
+## How it stays robust
+
+The page is complete before any animation code runs. `anim.js` only enhances it, and three things guarantee that:
+
+- **Load order.** Scripts that need no library run first. `defer` executes in document order, so anything listed after GSAP would otherwise wait for it.
+- **A failsafe.** If the animation layer has not started within 4.5 s, or throws, the page is released (`html.anim-failed`) instead of being left half-hidden. If GSAP arrives after that, it does not start animating content someone is already reading.
+- **Non-blocking fonts.** A plain font stylesheet holds every script until it arrives. The fonts load asynchronously instead, and `anim.js` waits for the real faces before measuring text.
+
+Counters keep their true value until their count starts, so a missed trigger shows the right number, never zero.
 
 ## Run locally
 
