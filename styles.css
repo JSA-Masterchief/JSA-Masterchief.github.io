@@ -34,6 +34,15 @@
   --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --display-weight: 400;
+  --display-variation: normal;
+  --display-transform: none;
+  --display-tracking: -.03em;
+  --em-style: italic;
+  --em-color: var(--accent);
+  --accent-2: #ff7a59;
+  --accent-3: #d4ff5a;
+  --mode-name: 'signal';
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -44,29 +53,6 @@
 
   color-scheme: dark;
 }
-:root[data-theme="light"] {
-  --bg: #f5f4ef; --bg-2: #efeee8; --surface: #ffffff; --surface-2: #f7f6f1;
-  --line: rgba(15, 17, 20, 0.085); --line-2: rgba(15, 17, 20, 0.16);
-  --ink: #101215; --ink-2: #4a515b; --ink-3: #7a818b;
-  --accent: #4b6b00; --accent-fill: #c8f24a; --on-accent: #12160a;
-  --accent-soft: rgba(110, 150, 0, 0.1); --accent-glow: rgba(150, 200, 20, 0.3);
-  --warn: #c2410c; --scope-bg: #0d1013;
-  --shadow: 0 30px 70px -35px rgba(30, 35, 20, 0.35);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f5f4ef; --bg-2: #efeee8; --surface: #ffffff; --surface-2: #f7f6f1;
-    --line: rgba(15, 17, 20, 0.085); --line-2: rgba(15, 17, 20, 0.16);
-    --ink: #101215; --ink-2: #4a515b; --ink-3: #7a818b;
-    --accent: #4b6b00; --accent-fill: #c8f24a; --on-accent: #12160a;
-    --accent-soft: rgba(110, 150, 0, 0.1); --accent-glow: rgba(150, 200, 20, 0.3);
-    --warn: #c2410c; --scope-bg: #0d1013;
-    --shadow: 0 30px 70px -35px rgba(30, 35, 20, 0.35);
-    color-scheme: light;
-  }
-}
-
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -93,7 +79,6 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   opacity: .055; animation: grain 1.2s steps(6) infinite;
 }
-:root[data-theme="light"] body::after { opacity: .04; }
 @keyframes grain {
   0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
   60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
@@ -238,13 +223,6 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [dat
   color: var(--ink-2); cursor: pointer; transition: color .2s, border-color .2s;
 }
 .icon-btn:hover { color: var(--ink); border-color: var(--ink-3); }
-.i-moon { display: none; }
-:root[data-theme="light"] .i-sun { display: none; }
-:root[data-theme="light"] .i-moon { display: block; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .i-sun { display: none; }
-  :root:not([data-theme="dark"]) .i-moon { display: block; }
-}
 .menu-btn { display: none; position: relative; }
 .menu-btn span {
   position: absolute; left: 11px; right: 11px; height: 1.6px; border-radius: 2px;
@@ -294,7 +272,9 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [dat
   position: relative; min-height: 100svh; display: flex; align-items: stretch;
   overflow: hidden; padding: 0;
 }
-.terrain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero, .contact { transition: background-color .7s var(--ease-out), color .5s; }
+.contact-card { transition: background-color .7s var(--ease-out), border-color .7s; }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-vignette {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -682,10 +662,183 @@ html.anim-ready .tl-item:not(.is-in) .tl-dot { background: var(--bg); border-col
 }
 .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
 
+
+
+/* ---------- Hero: four headlines in one cell ---------- */
+.shift { display: grid; }
+.shift-v { grid-area: 1 / 1; visibility: hidden; display: block; }
+/* the identity the section is in decides which voice shows; .is-leaving
+   keeps the outgoing one visible while its characters fall away */
+.hero[data-mode="signal"] .shift-v[data-v="signal"], .hero[data-mode="taal"] .shift-v[data-v="taal"],
+.hero[data-mode="phulkari"] .shift-v[data-v="phulkari"], .hero[data-mode="lab"] .shift-v[data-v="lab"],
+.contact[data-mode="signal"] .shift-v[data-v="signal"], .contact[data-mode="taal"] .shift-v[data-v="taal"],
+.contact[data-mode="phulkari"] .shift-v[data-v="phulkari"], .contact[data-mode="lab"] .shift-v[data-v="lab"],
+.shift-v.is-leaving { visibility: visible; }
+/* Each variant carries its own data-mode, so var(--ink) and its accents
+   resolve in that variant's identity: a voice always speaks in its own
+   colours. The visible one always matches the section's identity. */
+.hero .shift-v, .contact .shift-v { color: var(--ink); background: none; }
+.shift-v[data-v="taal"] { font-size: .7em; line-height: .98; max-width: 11.5ch; }
+.shift-v[data-v="taal"] em.brk { color: var(--accent-2); }
+/* sized so all four voices fill about the same height: the cell is as tall
+   as the tallest, and a short voice left a dead gap under the headline */
+.shift-v[data-v="phulkari"] { font-size: .7em; line-height: .94; max-width: 10ch; }
+.shift-v[data-v="phulkari"] .c1 { color: #ffb400; }
+.shift-v[data-v="phulkari"] .c2 { color: #1fd38a; }
+.shift-v[data-v="phulkari"] .c3 { color: #ff2d87; }
+.shift-v[data-v="lab"] { font-size: .95em; line-height: .86; }
+.shift-v[data-v="lab"] .hl {
+  display: inline-block; background: #ff5a1f; color: #f2efe6; padding: 0 .12em .04em;
+  border-radius: .08em; transform: rotate(-1.5deg); margin-top: .06em;
+}
+.contact .shift-v[data-v="phulkari"] { font-size: .62em; line-height: 1; max-width: none; }
+.contact .shift-v[data-v="taal"] { font-size: .92em; max-width: none; }
+.contact .shift-v[data-v="lab"] { font-size: .92em; line-height: .92; }
+.hv-mask { padding-bottom: .1em; margin-bottom: -.1em; }
+
+/* ---------- Hero: the lab identity's findings blocks ---------- */
+.lab-blocks {
+  position: absolute; right: var(--edge); top: 50%; z-index: 1; width: min(540px, 40vw);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; transform: translateY(-46%);
+  pointer-events: none;
+}
+.lb {
+  border-radius: 18px; padding: 20px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between;
+  opacity: 0; transform: translateY(26px) scale(.96);
+  transition: opacity .4s var(--ease-out), transform .7s cubic-bezier(.2, 1.4, .4, 1);
+}
+.lb b { font: 800 clamp(2rem, 3.6vw, 3.3rem)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em; }
+.lb span { font-size: 13px; line-height: 1.4; }
+.lb1 { background: #2337ff; color: #fff; } .lb2 { background: #ff5a1f; color: #fff; }
+.lb3 { background: #121212; color: #f2efe6; } .lb4 { background: #e7ff3a; color: #121212; }
+.hero[data-mode="lab"] .lb { opacity: 1; transform: none; }
+.hero[data-mode="lab"] .lb2 { transition-delay: .07s; } .hero[data-mode="lab"] .lb3 { transition-delay: .14s; }
+.hero[data-mode="lab"] .lb4 { transition-delay: .21s; }
+
+/* ---------- Hero: channel-switch wipe ---------- */
+.hero-wipe { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: grid; grid-template-rows: repeat(4, 1fr); }
+.hero-wipe i { display: block; transform: scaleX(0); transform-origin: 0 50%; }
+.hero-wipe i:nth-child(1) { background: #d4ff5a; } .hero-wipe i:nth-child(2) { background: #e8b04a; }
+.hero-wipe i:nth-child(3) { background: #ff2d87; } .hero-wipe i:nth-child(4) { background: #2337ff; }
+
+/* ---------- Hero: identity switcher ---------- */
+.modes { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(4, minmax(0, 170px)); gap: 10px; }
+.modes button {
+  position: relative; text-align: left; padding: 12px 0 0; border: 0; background: none; cursor: pointer;
+  color: var(--ink-3); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+  transition: color .3s;
+}
+.modes button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--line-2); }
+.modes button i {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 1; background: var(--accent-fill);
+  transform: scaleX(0); transform-origin: 0 50%; box-shadow: 0 0 10px var(--accent-glow);
+}
+.modes button b { display: block; font-weight: 500; color: var(--accent); margin-bottom: 2px; }
+.modes button:hover, .modes button.is-active { color: var(--ink); }
+.modes button.is-active i { transform: scaleX(1); }
+
+/* ---------- Nav: which identity you are looking at ---------- */
+.mode-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px;
+  border-radius: 999px; border: 1px solid var(--line-2); background: transparent; cursor: pointer;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2);
+  transition: color .3s, border-color .3s;
+}
+.mode-pill:hover { color: var(--ink); border-color: var(--ink-3); }
+.mp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-fill); box-shadow: 0 0 10px var(--accent-glow); }
+.mp-label { color: var(--ink-3); }
+.mp-name { color: var(--ink); min-width: 6.2ch; }
+
+/* ---------- Footer wordmark: every letter a different identity ---------- */
+.wordmark { -webkit-text-stroke: 0; color: var(--ink); }
+/* nowrap: the letters trade faces, and a wide one (Syne) used to push the
+   last letter onto a second line */
+.wordmark { white-space: nowrap; font-size: clamp(4rem, 15vw, 15rem); }
+.wordmark .wm { transition: color .6s; }
+.wordmark .wm[data-mode] { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: var(--display-variation); color: var(--accent); }
+
+/* =========================================================================
+   Identities. The page is all of them at once: the hero cycles through
+   them, each section wears one, and the chrome follows whichever section
+   is under the nav. Content never changes; only the voice does.
+   ========================================================================= */
+[data-mode="signal"] {
+  --bg: #07080a; --bg-2: #0b0d10; --surface: #0f1216; --surface-2: #14181e;
+  --line: rgba(255,255,255,.075); --line-2: rgba(255,255,255,.14);
+  --ink: #eef1f4; --ink-2: #a4adb8; --ink-3: #6c7582;
+  --accent: #d4ff5a; --accent-fill: #d4ff5a; --on-accent: #0c0f04;
+  --accent-soft: rgba(212,255,90,.1); --accent-glow: rgba(212,255,90,.35);
+  --accent-2: #ff7a59; --accent-3: #d4ff5a; --warn: #ff7a59;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --display-weight: 400; --display-variation: normal; --display-transform: none; --display-tracking: -.03em;
+  --em-style: italic; --em-color: var(--accent);
+  color-scheme: dark;
+}
+[data-mode="taal"] {
+  --bg: #0e1033; --bg-2: #12154a; --surface: #171a4a; --surface-2: #1d2157;
+  --line: rgba(244,234,216,.09); --line-2: rgba(244,234,216,.18);
+  --ink: #f4ead8; --ink-2: #c9c2e6; --ink-3: #8a86b5;
+  --accent: #e8b04a; --accent-fill: #e8b04a; --on-accent: #1a1430;
+  --accent-soft: rgba(232,176,74,.12); --accent-glow: rgba(232,176,74,.35);
+  --accent-2: #ff6a3d; --accent-3: #c9c2e6; --warn: #ff6a3d;
+  --font-display: 'Fraunces', Georgia, serif;
+  --display-weight: 400; --display-variation: 'opsz' 144, 'SOFT' 100, 'WONK' 1; --display-transform: none; --display-tracking: -.03em;
+  --em-style: italic; --em-color: var(--accent);
+  color-scheme: dark;
+}
+[data-mode="phulkari"] {
+  --bg: #170b13; --bg-2: #1e0f19; --surface: #24121d; --surface-2: #2e1726;
+  --line: rgba(255,243,230,.09); --line-2: rgba(255,243,230,.18);
+  --ink: #fff3e6; --ink-2: #ffd9b0; --ink-3: #b8907d;
+  --accent: #ffb400; --accent-fill: #ffb400; --on-accent: #170b13;
+  --accent-soft: rgba(255,180,0,.12); --accent-glow: rgba(255,180,0,.35);
+  --accent-2: #ff2d87; --accent-3: #1fd38a; --warn: #ff2d87;
+  --font-display: 'Syne', 'Arial Black', sans-serif;
+  --display-weight: 800; --display-variation: normal; --display-transform: uppercase; --display-tracking: -.04em;
+  --em-style: normal; --em-color: var(--accent-2);
+  color-scheme: dark;
+}
+[data-mode="lab"] {
+  --bg: #f2efe6; --bg-2: #ebe7dc; --surface: #ffffff; --surface-2: #f7f5ee;
+  --line: rgba(18,18,18,.1); --line-2: rgba(18,18,18,.2);
+  --ink: #121212; --ink-2: #3a3a3a; --ink-3: #77736a;
+  --accent: #2337ff; --accent-fill: #2337ff; --on-accent: #ffffff;
+  --accent-soft: rgba(35,55,255,.08); --accent-glow: rgba(35,55,255,.28);
+  --accent-2: #ff5a1f; --accent-3: #e7ff3a; --warn: #ff5a1f;
+  --font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --display-weight: 800; --display-variation: 'opsz' 96; --display-transform: none; --display-tracking: -.05em;
+  --em-style: normal; --em-color: var(--accent-2);
+  color-scheme: light;
+}
+
+/* Every display face takes its voice from the identity it sits in. */
+.hero-title, .section h2, .findings-sec h2, .card h3, .tl-item h3, .pub-title, .about-lede,
+.finding-word, .marquee-track span, .loader-name, .contact-title, .shift-v {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-variation);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+}
+.hero-title em, .section h2 em, .findings-sec h2 em, .contact-title em, .shift-v em {
+  font-style: var(--em-style); color: var(--em-color);
+}
+/* A section that wears an identity paints its own ground and ink, so the
+   seams between them are hard cuts, like changing channel. */
+section[data-mode], .marquee-band[data-mode], footer[data-mode] {
+  background-color: var(--bg); color: var(--ink);
+}
+html[data-mode] body { background: var(--bg); }
+/* Phulkari's wide caps run large: pull its section headings down a step. */
+[data-mode="phulkari"] .section h2, .section[data-mode="phulkari"] h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+[data-mode="phulkari"] .about-lede { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.15; }
+[data-mode="lab"] .card h3 { letter-spacing: -.045em; }
+
 /* =========================================================================
    Responsive
    ========================================================================= */
 @media (max-width: 1080px) {
+  .lab-blocks { display: none; }
   .findings-head { grid-template-columns: 1fr; }
   .findings-track { grid-template-columns: repeat(2, 1fr); }
   .bento { grid-template-columns: repeat(2, 1fr); }
@@ -732,6 +885,8 @@ html.anim-ready .tl-item:not(.is-in) .tl-dot { background: var(--bg); border-col
 }
 
 @media (max-width: 620px) {
+  .modes { grid-template-columns: repeat(2, 1fr); }
+  .mode-pill .mp-label { display: none; }
   .hero-inner { padding-top: 104px; padding-bottom: 96px; justify-content: flex-start; }
   .brand-name { font-size: .88rem; }
   .findings-track, .bento, .about-grid, .skills { grid-template-columns: 1fr; }

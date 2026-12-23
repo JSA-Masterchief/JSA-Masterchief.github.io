@@ -6,14 +6,27 @@ Personal portfolio of **Jujhaar Singh Aidhen**: AI & software engineer, final-ye
 
 Hand-built static site: plain HTML, CSS and JavaScript, no framework, no build step, no tracking.
 
+## The idea: four people, one portfolio
+
+The site will not settle on one identity. There are four, each a complete palette and typographic voice:
+
+| Identity | Who | Voice |
+|---|---|---|
+| `signal` | the engineer | near-black, phosphor chartreuse, Instrument Serif, a signal terrain |
+| `taal` | the musician | indigo and brass, Fraunces, a live Teentaal cycle |
+| `phulkari` | the roots | plum, marigold, magenta, emerald, Syne caps, stitched lattice |
+| `lab` | the experimenter | paper, cobalt, signal orange, Bricolage Grotesque, findings as poster blocks |
+
+The hero cycles through them (or a visitor picks one), each section below wears one, and the nav, cursor and ground follow whichever is under the nav. Every visit opens on a random identity. The content never changes, only the voice, so it always reads clearly.
+
 ## What's in it
 
 | File | Purpose |
 |---|---|
 | `index.html` | All content. Edit text here. |
-| `styles.css` | The visual system. Colour tokens for both themes are at the top. |
+| `styles.css` | The visual system. The four identities are defined as `[data-mode]` scopes near the end. |
 | `main.js` | Baseline behaviour that needs no library: theme, nav, menu, copy-email, the oscilloscope. |
-| `terrain.js` | The hero's signal terrain: stacked waveforms in perspective on a canvas. |
+| `hero.js` | The identity controller, and the canvas behind the hero: terrain, Teentaal ring, phulkari lattice, graph paper. |
 | `anim.js` | The motion layer: intro, text reveals, pinned horizontal scroll, cursor, marquee. |
 | `vendor/` | GSAP 3.13.0 (ScrollTrigger, SplitText, ScrambleText) and Lenis 1.3.4, self-hosted. |
 | `assets/og.png` | The preview card LinkedIn and others show when the link is shared. |

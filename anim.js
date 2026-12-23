@@ -106,7 +106,6 @@
     clearTimeout(window.__releaseTimer);
     root.classList.add('anim-ready');
 
-    buildScrollChrome();
     buildKickers();
     buildHeadings();
     buildReveals();
@@ -119,6 +118,11 @@
     buildContact();
     buildWordmark();
     if (finePointer) { buildCursor(); buildMagnetic(); buildTilt(); }
+    // last on purpose: its section triggers must be measured after the
+    // findings pin has added its scroll spacer, or every section below the
+    // pin reports the wrong identity (caught: marquee and experience read
+    // as "lab", about as "signal")
+    buildScrollChrome();
 
     // anything that shifts layout after init (late fonts, images) moves
     // trigger positions; re-measure so no trigger is left pointing at the
@@ -129,7 +133,9 @@
   }
 
   /* ================================================================ intro */
-  // Count 000 -> 100 and lock the signal. Resolves when done.
+  // Count to 100 while the page flickers through every identity, then fail
+  // to settle on one. Resolves when done.
+  var MODES = ['signal', 'taal', 'phulkari', 'lab'];
   function startCalibration() {
     var count = document.getElementById('loaderCount');
     var barEl = document.getElementById('loaderBar');
@@ -137,22 +143,25 @@
     // pick up where the inline counter got to, and finish the last stretch
     var start = window.__loader ? window.__loader.value() : 0;
     if (window.__loader) window.__loader.stop();
-    var o = { v: start };
+    var o = { v: start }, lastIdx = -1;
     var done;
     var p = new Promise(function (r) { done = r; });
     var tl = gsap.timeline({ onComplete: function () { done(); } });
     tl.to(o, {
-        v: 100, duration: 0.35 + 0.9 * (1 - start / 100), ease: 'power2.inOut',
+        v: 100, duration: 0.6 + 1.1 * (1 - start / 100), ease: 'power2.inOut',
         onUpdate: function () {
           var v = Math.round(o.v);
           count.textContent = (v < 10 ? '00' : v < 100 ? '0' : '') + v;
           barEl.style.transform = 'scaleX(' + (o.v / 100) + ')';
+          // the whole screen cycles through the four identities as it counts
+          var idx = Math.floor(o.v / 9) % MODES.length;
+          if (idx !== lastIdx) { lastIdx = idx; root.setAttribute('data-mode', MODES[idx]); }
         }
       }, 0);
     if (hasScramble) {
-      tl.to(label, { duration: 0.5, scrambleText: { text: 'SIGNAL LOCKED', chars: '01#<>/', speed: 0.8 } }, '-=0.35');
+      tl.to(label, { duration: 0.6, scrambleText: { text: 'IDENTITY: UNRESOLVED', chars: '01#<>/', speed: 0.8 } }, '-=0.45');
     } else {
-      tl.add(function () { label.textContent = 'SIGNAL LOCKED'; }, '-=0.2');
+      tl.add(function () { label.textContent = 'IDENTITY: UNRESOLVED'; }, '-=0.2');
     }
     return p;
   }
@@ -161,6 +170,7 @@
   // revealing an empty frame and then starting.
   function liftCurtain(heroTl) {
     var loader = document.getElementById('loader');
+    root.setAttribute('data-mode', window.Hero ? window.Hero.current() : 'signal');
     gsap.timeline({
       onComplete: function () {
         root.classList.remove('intro');
@@ -173,31 +183,51 @@
       .add(heroTl.paused(false), 0.4);
   }
 
-  /* ================================================================= hero */
+  /* ================================================================= hero
+     Four headlines, one per identity. Each is split into characters once;
+     a switch drops the outgoing characters away, sweeps the channel-switch
+     bars across, flips the identity, and raises the incoming characters. */
+  var HeroCtl = window.Hero;
+  var EYEBROWS = {
+    signal: 'AI & Software Engineer · Pune, India',
+    taal: 'Tabla Visharad · Signals & rhythm',
+    phulkari: 'Punjab → Pune · Shipping Python',
+    lab: 'Evaluation first · CGPA 9.42'
+  };
+  var heroChars = {};
+  function variantEl(m) { return document.querySelector('#heroShift .shift-v[data-v="' + m + '"]'); }
+
   function buildHero() {
     var tl = gsap.timeline({ paused: true });
-    var splits = SplitText.create('.ht-split', { type: 'chars', charsClass: 'hc' });
+    // signal keeps its hand-built line masks (and the glitching "break.");
+    // the other voices let SplitText find their own line breaks
+    var sig = SplitText.create('#heroShift [data-v="signal"] .ht-split', { type: 'chars', charsClass: 'hc' });
+    heroChars.signal = sig.chars.concat([document.getElementById('glitch')]);
+    ['taal', 'phulkari', 'lab'].forEach(function (m) {
+      var s = SplitText.create(variantEl(m), { type: 'lines,chars', mask: 'lines', linesClass: 'hv', charsClass: 'hc' });
+      heroChars[m] = s.chars;
+    });
     var lede = SplitText.create('.hero-lede', { type: 'lines', mask: 'lines', linesClass: 'hl-line' });
+    var cur = HeroCtl ? HeroCtl.current() : 'signal';
+    var eyebrow = document.getElementById('heroEyebrow');
+    if (eyebrow) eyebrow.textContent = EYEBROWS[cur];
 
-    gsap.set(['.hero-title', '.hero-eyebrow', '.hero-bottom', '.hero-scroll'], { visibility: 'visible' });
-    gsap.set(splits.chars, { yPercent: 118, rotate: 8, transformOrigin: '0% 100%' });
-    gsap.set('.glitch', { yPercent: 118 });
+    gsap.set(['.hero-title', '.hero-eyebrow', '.hero-bottom', '.modes'], { visibility: 'visible' });
+    gsap.set(heroChars[cur], { yPercent: 118, rotate: 8, transformOrigin: '0% 100%' });
     gsap.set(lede.lines, { yPercent: 105 });
-    gsap.set(['.hero-eyebrow', '.hero-ctas .btn', '.hero-scroll'], { autoAlpha: 0, y: 20 });
+    gsap.set(['.hero-eyebrow', '.hero-ctas .btn', '.modes button'], { autoAlpha: 0, y: 20 });
 
     tl.add(function () { if (terrain) terrain.riseTarget = 1; }, 0)
       .to('.hero-eyebrow', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0)
-      .to(splits.chars, { yPercent: 0, rotate: 0, duration: 1.15, ease: 'expo.out', stagger: 0.022 }, 0.05)
-      .to('.glitch', { yPercent: 0, duration: 1.15, ease: 'expo.out' }, 0.55)
-      .add(glitchOnce, 1.35)
+      .to(heroChars[cur], { yPercent: 0, rotate: 0, duration: 1.15, ease: 'expo.out', stagger: 0.02 }, 0.05)
+      .add(function () { if (cur === 'signal') glitchOnce(); }, 1.35)
       .to(lede.lines, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.07 }, 0.6)
       .to('.hero-ctas .btn', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, 0.85)
-      .to('.hero-scroll', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.1)
-      .add(startGlitchLoop, 1.6);
+      .to('.modes button', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 1.0)
+      .add(startIdentityCycle, 1.4);
 
-    if (hasScramble) {
-      var eyebrow = document.querySelector('.hero-eyebrow .scramble');
-      tl.to(eyebrow, { duration: 1.1, scrambleText: { text: eyebrow.getAttribute('data-text'), chars: 'upperCase', speed: 0.5, revealDelay: 0.15 } }, 0.1);
+    if (hasScramble && eyebrow) {
+      tl.to(eyebrow, { duration: 1.1, scrambleText: { text: EYEBROWS[cur], chars: 'upperCase', speed: 0.5, revealDelay: 0.15 } }, 0.1);
     }
 
     // Scrolling away: the copy lifts and fades, the terrain flattens out.
@@ -211,15 +241,95 @@
         onUpdate: function (self) { terrain.flatten = self.progress; }
       });
     }
-    gsap.to('.terrain', {
-      yPercent: 12, ease: 'none',
+    gsap.to(['.hero-canvas', '.lab-blocks'], {
+      yPercent: 10, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
     return tl;
   }
 
+  /* --------------------------------------------- identity cycle (hero) */
+  var CYCLE = 6.5, busy = false, timer = null, hovering = false, heroVisible = true;
+  var modeButtons = {};
+  function markActive(m) {
+    Object.keys(modeButtons).forEach(function (k) {
+      modeButtons[k].classList.toggle('is-active', k === m);
+      modeButtons[k].setAttribute('aria-pressed', k === m ? 'true' : 'false');
+    });
+  }
+  function nextOf(m) { return MODES[(MODES.indexOf(m) + 1) % MODES.length]; }
+
+  function armTimer() {
+    if (timer) timer.kill();
+    var m = HeroCtl.current();
+    var bar = modeButtons[m] && modeButtons[m].querySelector('i');
+    Object.keys(modeButtons).forEach(function (k) { gsap.set(modeButtons[k].querySelector('i'), { scaleX: 0 }); });
+    if (!bar) return;
+    timer = gsap.fromTo(bar, { scaleX: 0 }, {
+      scaleX: 1, duration: CYCLE, ease: 'none',
+      onComplete: function () { switchTo(nextOf(m)); }
+    });
+    if (hovering || !heroVisible) timer.pause();
+  }
+
+  function switchTo(m) {
+    if (!HeroCtl || busy || m === HeroCtl.current()) return;
+    busy = true;
+    var from = HeroCtl.current();
+    var outV = variantEl(from);
+    outV.classList.add('is-leaving');
+    var eyebrow = document.getElementById('heroEyebrow');
+    gsap.timeline({ onComplete: function () { busy = false; armTimer(); } })
+      .to(heroChars[from], { yPercent: -115, duration: 0.42, ease: 'power3.in', stagger: 0.005 }, 0)
+      .to('.hero-wipe i', { scaleX: 1, transformOrigin: '0% 50%', duration: 0.34, ease: 'expo.in', stagger: 0.045 }, 0.12)
+      .add(function () {
+        outV.classList.remove('is-leaving');
+        gsap.set(heroChars[from], { yPercent: 0 });
+        gsap.set(heroChars[m], { yPercent: 115, rotate: 6, transformOrigin: '0% 100%' });
+        HeroCtl.setMode(m);
+        markActive(m);
+        if (eyebrow && hasScramble) {
+          gsap.to(eyebrow, { duration: 0.8, scrambleText: { text: EYEBROWS[m], chars: 'upperCase', speed: 0.6 } });
+        } else if (eyebrow) { eyebrow.textContent = EYEBROWS[m]; }
+      })
+      .to('.hero-wipe i', { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5, ease: 'expo.out', stagger: 0.045 })
+      .to(heroChars[m], { yPercent: 0, rotate: 0, duration: 0.95, ease: 'expo.out', stagger: 0.012 }, '-=0.42')
+      .add(function () { if (m === 'signal') glitchOnce(); });
+  }
+
+  function startIdentityCycle() {
+    if (!HeroCtl) return;
+    document.querySelectorAll('#modes button').forEach(function (b) {
+      var m = b.getAttribute('data-to');
+      modeButtons[m] = b;
+      b.addEventListener('click', function () {
+        if (m === HeroCtl.current()) { if (timer) timer.restart(); return; }
+        if (timer) timer.kill();
+        switchTo(m);
+      });
+    });
+    markActive(HeroCtl.current());
+    // hold still while someone is actually reading the headline or the lede
+    document.querySelectorAll('.hero-title, .hero-lede').forEach(function (el) {
+      el.addEventListener('pointerenter', function () { hovering = true; if (timer) timer.pause(); });
+      el.addEventListener('pointerleave', function () { hovering = false; if (timer && heroVisible) timer.resume(); });
+    });
+    ScrollTrigger.create({
+      trigger: '.hero', start: 'top bottom', end: 'bottom top',
+      onToggle: function (self) {
+        heroVisible = self.isActive;
+        if (!timer) return;
+        if (heroVisible && !hovering) timer.resume(); else timer.pause();
+      }
+    });
+    armTimer();
+    var title = document.querySelector('.hero-title');
+    if (title) title.addEventListener('mouseenter', function () { if (HeroCtl.current() === 'signal') glitchOnce(); });
+    gsap.timeline({ repeat: -1, repeatDelay: 4.2 }).add(function () { if (HeroCtl.current() === 'signal' && !busy) glitchOnce(); });
+  }
+
   /* "break." glitches: an RGB-split slice burst, done in CSS keyframes and
-     triggered here. Periodic, and on hover of the headline. */
+     triggered here. Only while the engineer is the one on screen. */
   var glitchEl = document.getElementById('glitch');
   function glitchOnce() {
     if (!glitchEl) return;
@@ -229,11 +339,6 @@
     // steps() gives the jerky, frame-dropping motion of a corrupted signal
     // (and is in GSAP core, unlike RoughEase)
     gsap.fromTo(glitchEl, { x: -7, skewX: -16 }, { x: 0, skewX: 0, duration: 0.5, ease: 'steps(7)' });
-  }
-  function startGlitchLoop() {
-    gsap.timeline({ repeat: -1, repeatDelay: 4.2 }).add(glitchOnce);
-    var title = document.getElementById('heroTitle');
-    if (title) title.addEventListener('mouseenter', glitchOnce);
   }
 
   /* ========================================================= scroll chrome */
@@ -247,6 +352,41 @@
         nav.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 320);
       }
     });
+
+    // The page chrome (nav, cursor, progress bar, ground) takes on whichever
+    // identity is under the nav, so scrolling walks through all of them.
+    var nameEl = document.getElementById('modeName');
+    var active = null;
+    function applyChrome() {
+      if (!active || root.classList.contains('intro')) return;
+      var m = active.getAttribute('data-mode');
+      root.setAttribute('data-mode', m);
+      if (nameEl && nameEl.textContent !== m) {
+        if (hasScramble) gsap.to(nameEl, { duration: 0.5, scrambleText: { text: m, chars: 'lowerCase', speed: 0.7 } });
+        else nameEl.textContent = m;
+      }
+    }
+    document.querySelectorAll('section[data-mode], footer[data-mode]').forEach(function (sec) {
+      ScrollTrigger.create({
+        trigger: sec, start: 'top 72px', end: 'bottom 72px',
+        onToggle: function (self) { if (self.isActive) { active = sec; applyChrome(); } }
+      });
+    });
+    if (HeroCtl) HeroCtl.onChange(function () { if (active && active.id === 'top') applyChrome(); });
+    document.addEventListener('contactmode', function () { if (active && active.id === 'contact') applyChrome(); });
+    active = document.getElementById('top');
+    applyChrome();
+
+    // the pill shows another side: on the hero it switches identity, from
+    // anywhere else it takes you back up to the hero to see it happen
+    var pill = document.getElementById('modePill');
+    if (pill && HeroCtl) {
+      pill.addEventListener('click', function () {
+        if (active && active.id === 'top') { if (timer) timer.kill(); switchTo(nextOf(HeroCtl.current())); }
+        else if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   }
 
   /* ============================================================== kickers */
@@ -479,8 +619,34 @@
 
   /* ============================================================== contact */
   function buildContact() {
+    var section = document.getElementById('contact');
     var card = document.getElementById('contactCard');
     var glow = document.getElementById('contactGlow');
+    var shift = document.getElementById('contactShift');
+
+    // The closing line says the same thing in all four voices, one after
+    // another, while it is on screen.
+    if (section && shift) {
+      var loop = null;
+      function step() {
+        var m = MODES[(MODES.indexOf(section.getAttribute('data-mode')) + 1) % MODES.length];
+        gsap.timeline()
+          .to(shift, { autoAlpha: 0, y: -14, filter: 'blur(6px)', duration: 0.28, ease: 'power2.in' })
+          .add(function () {
+            section.setAttribute('data-mode', m);
+            document.dispatchEvent(new CustomEvent('contactmode', { detail: m }));
+          })
+          .to(shift, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'expo.out' });
+      }
+      ScrollTrigger.create({
+        trigger: section, start: 'top 75%', end: 'bottom top',
+        onToggle: function (self) {
+          if (self.isActive && !loop) loop = setInterval(step, 3200);
+          if (!self.isActive && loop) { clearInterval(loop); loop = null; }
+        }
+      });
+    }
+
     if (!card || !glow || !finePointer) return;
     var gx = gsap.quickTo(glow, 'x', { duration: 1.2, ease: 'power3.out' });
     var gy = gsap.quickTo(glow, 'y', { duration: 1.2, ease: 'power3.out' });
@@ -500,6 +666,22 @@
     gsap.from(s.chars, {
       yPercent: 100, ease: 'none', stagger: 0.06,
       scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 }
+    });
+    // every letter of the name is a different one of me, and they keep
+    // trading places while the footer is on screen
+    var offset = 0;
+    function deal() {
+      s.chars.forEach(function (c, i) { c.setAttribute('data-mode', MODES[(i + offset) % MODES.length]); });
+      offset++;
+    }
+    deal();
+    var loop = null;
+    ScrollTrigger.create({
+      trigger: '.footer', start: 'top bottom', end: 'bottom top',
+      onToggle: function (self) {
+        if (self.isActive && !loop) loop = setInterval(deal, 1400);
+        if (!self.isActive && loop) { clearInterval(loop); loop = null; }
+      }
     });
   }
 

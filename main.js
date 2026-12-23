@@ -1,4 +1,4 @@
-/* Baseline behaviour: theme, nav, menu, scrollspy, copy-email, and the
+/* Baseline behaviour: nav, menu, scrollspy, copy-email, and the
    oscilloscope. Deliberately independent of GSAP, so all of it still works
    if the animation libraries are blocked. Motion lives in anim.js. */
 (function () {
@@ -6,27 +6,6 @@
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------------------------------------------------------------- theme */
-  var themeBtn = document.getElementById('themeToggle');
-  function effectiveTheme() {
-    var set = root.getAttribute('data-theme');
-    if (set) return set;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  function syncThemeColor() {
-    var bg = getComputedStyle(document.body).backgroundColor;
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', bg); });
-  }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
-      setTimeout(syncThemeColor, 450);
-    });
-  }
 
   /* ------------------------------------------------------- nav + progress */
   var nav = document.getElementById('nav');

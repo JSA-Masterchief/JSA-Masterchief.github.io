@@ -7,7 +7,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 # Chrome on Windows needs C:/... paths, not Git Bash /c/... ones.
 win() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=1200,630 --virtual-time-budget=8000 \
+  --window-size=1200,630 --virtual-time-budget=25000 \
   --screenshot="$(win "$here/../assets/og.png")" "file:///$(win "$here/og.html")"
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
   --window-size=180,180 --virtual-time-budget=3000 \
