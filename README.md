@@ -6,29 +6,31 @@ Personal portfolio of **Jujhaar Singh Aidhen**: AI & software engineer, final-ye
 
 Hand-built static site: plain HTML, CSS and JavaScript, no framework, no build step, no tracking.
 
-## The idea: four people, one portfolio
+## The idea: look closer
 
-The site will not settle on one identity. There are four, each a complete palette and typographic voice:
+One defined system - near-black, bone-white type, a single brass accent, one serif - and one thing held back. The headline has a second headline set directly underneath it in the same type, on the same lines. A lens (the cursor, or a finger on a phone) reveals it wherever it passes: *I build AI systems* becomes *I play tabla*. The lens sweeps the headline once after the intro so people know it is there. The About photo works the same way: monochrome until you look at it.
 
-| Identity | Who | Voice |
+## Performance
+
+Measured with Chrome's own metrics, same method before and after the redesign:
+
+| | Before | After |
 |---|---|---|
-| `signal` | the engineer | near-black, phosphor chartreuse, Instrument Serif, a signal terrain |
-| `taal` | the musician | indigo and brass, Fraunces, a live Teentaal cycle |
-| `phulkari` | the roots | plum, marigold, magenta, emerald, Syne caps, stitched lattice |
-| `lab` | the experimenter | paper, cobalt, signal orange, Bricolage Grotesque, findings as poster blocks |
+| Main thread busy, idle on the hero | 23% | 11% |
+| Main thread busy, scrolling | 31% | 19% |
 
-The hero cycles through them (or a visitor picks one), each section below wears one, and the nav, cursor and ground follow whichever is under the nav. Every visit opens on a random identity. The content never changes, only the voice, so it always reads clearly.
+What made the difference: no animated full-page grain, no `backdrop-filter` (it re-blurs every frame over the moving canvas), no `will-change` on per-character spans, native scrolling instead of a JS smooth-scroller, and a hero canvas drawn at 1x and capped at 25fps that stops when off screen.
 
 ## What's in it
 
 | File | Purpose |
 |---|---|
 | `index.html` | All content. Edit text here. |
-| `styles.css` | The visual system. The four identities are defined as `[data-mode]` scopes near the end. |
+| `styles.css` | The visual system. Tokens at the top; the performance rules it follows are listed in its header. |
 | `main.js` | Baseline behaviour that needs no library: theme, nav, menu, copy-email, the oscilloscope. |
-| `hero.js` | The identity controller, and the canvas behind the hero: terrain, Teentaal ring, phulkari lattice, graph paper. |
+| `hero.js` | The hero's terrain canvas, and the lens that reveals the hidden headline. |
 | `anim.js` | The motion layer: intro, text reveals, pinned horizontal scroll, cursor, marquee. |
-| `vendor/` | GSAP 3.13.0 (ScrollTrigger, SplitText, ScrambleText) and Lenis 1.3.4, self-hosted. |
+| `vendor/` | GSAP 3.13.0 with ScrollTrigger, SplitText and ScrambleText, self-hosted. |
 | `assets/og.png` | The preview card LinkedIn and others show when the link is shared. |
 | `tools/` | HTML sources for `og.png` and the touch icon, and the script that renders them. |
 

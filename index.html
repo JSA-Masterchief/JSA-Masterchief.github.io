@@ -30,9 +30,9 @@
 <!-- Fonts load without blocking: a plain stylesheet link holds every script
      until it arrives, so a slow font CDN would stall the whole page. anim.js
      waits on document.fonts before measuring text, so nothing needs them first. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Syne:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Syne:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Syne:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 
 <script>
@@ -43,11 +43,6 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
-    // Every visit opens on a different side of me. No two people get the
-    // same first screen - which is rather the point.
-    var MODES = ['signal', 'taal', 'phulkari', 'lab'];
-    window.__mode0 = MODES[Math.floor(Math.random() * MODES.length)];
-    d.setAttribute('data-mode', window.__mode0);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
     try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
@@ -87,7 +82,7 @@
 <!-- Intro: a calibration readout, then the curtain lifts -->
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-inner">
-    <p class="loader-label"><span class="loader-dot"></span><span id="loaderLabel">CALIBRATING IDENTITY</span></p>
+    <p class="loader-label"><span class="loader-dot"></span><span id="loaderLabel">CALIBRATING</span></p>
     <p class="loader-count"><span id="loaderCount">000</span></p>
     <div class="loader-bar"><span id="loaderBar"></span></div>
     <p class="loader-name">Jujhaar Singh Aidhen</p>
@@ -142,9 +137,6 @@
     </nav>
 
     <div class="nav-actions">
-      <button class="mode-pill" id="modePill" type="button" aria-label="Show another side">
-        <span class="mp-dot" aria-hidden="true"></span><span class="mp-label">now</span><span class="mp-name" id="modeName">signal</span>
-      </button>
       <a class="btn btn-sm btn-primary nav-cta magnetic" href="#contact"><span class="btn-label">Get in touch</span></a>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span>
@@ -156,47 +148,36 @@
 <main id="main">
 
 <!-- ===================== HERO =====================
-     Four headlines, one per identity, stacked in one grid cell so the
-     block is always as tall as the tallest and nothing reflows when the
-     identity changes. Only the active one is visible. -->
-<section class="hero" id="top" data-mode="signal">
-  <script>
-    (function () {
-      var h = document.currentScript.parentElement;
-      h.setAttribute('data-mode', window.__mode0 || 'signal');
-    })();
-  </script>
+     The headline has a second headline hidden directly underneath it, set
+     in the same type on the same lines. A lens - the cursor, or a finger on
+     a phone - reveals the hidden one wherever it passes. -->
+<section class="hero" id="top">
   <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-  <div class="lab-blocks" aria-hidden="true">
-    <div class="lb lb1"><b>14→4%</b><span>abstention, after adding retrieval</span></div>
-    <div class="lb lb2"><b>100%</b><span>a classifier that cannot generalise, on a leaky benchmark</span></div>
-    <div class="lb lb3"><b>39→76%</b><span>robot policy, after one preprocessing bug</span></div>
-    <div class="lb lb4"><b>194×</b><span>faster than real time, on ONNX</span></div>
-  </div>
   <div class="hero-vignette" aria-hidden="true"></div>
-  <div class="hero-wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <div class="wrap hero-inner">
     <p class="eyebrow hero-eyebrow"><span class="dot"></span><span id="heroEyebrow">AI &amp; Software Engineer · Pune, India</span></p>
 
-    <h1 class="hero-title" aria-label="Jujhaar Singh Aidhen. I build AI systems, then measure where they break.">
-      <span class="shift" id="heroShift" aria-hidden="true">
-        <span class="shift-v" data-v="signal" data-mode="signal">
-          <span class="ht-line"><span class="ht-split">I build AI systems,</span></span>
-          <span class="ht-line"><span class="ht-split">then measure</span></span>
-          <span class="ht-line ht-accent"><em><span class="ht-split">where they</span> <span class="glitch-mask"><span class="glitch" id="glitch" data-text="break.">break.</span></span></em></span>
-        </span>
-        <span class="shift-v" data-v="taal" data-mode="taal">I find the <em>rhythm</em> in a system, and the beat where it <em class="brk">breaks.</em></span>
-        <span class="shift-v" data-v="phulkari" data-mode="phulkari">I build <span class="c1">AI</span> that <span class="c2">knows</span> when to say <span class="c3">no.</span></span>
-        <span class="shift-v" data-v="lab" data-mode="lab">Build it.<br>Measure it.<br><span class="hl">Break it.</span></span>
+    <h1 class="hero-title" id="heroTitle" aria-label="I build AI systems, then measure where they break.">
+      <span class="ht-layer ht-front" aria-hidden="true">
+        <span class="ht-line"><span class="ht-split">I build AI systems,</span></span>
+        <span class="ht-line"><span class="ht-split">then measure</span></span>
+        <span class="ht-line"><em class="ht-split">where they break.</em></span>
+      </span>
+      <span class="ht-layer ht-back" aria-hidden="true">
+        <span class="ht-line">I play tabla,</span>
+        <span class="ht-line">then measure</span>
+        <span class="ht-line"><em>where the beat breaks.</em></span>
       </span>
     </h1>
+    <p class="hero-hint" aria-hidden="true"><span class="hint-line"></span><span class="hint-text">look closer</span></p>
 
     <div class="hero-bottom">
       <p class="lede hero-lede">
         Final-year Computer Engineering student building AI-enabled software end to end: document-grounded
         assistants that cite their sources, evaluation harnesses that find where models fail, and Python
-        services with real test suites. Also a Visharad in tabla, which is a lot more relevant than it sounds.
+        services with real test suites. Most drawn to where AI meets security, and to knowing when a
+        system should <span class="hl">decline to answer</span>.
       </p>
 
       <div class="hero-ctas">
@@ -214,18 +195,11 @@
         </a>
       </div>
     </div>
-
-    <div class="modes" id="modes" role="group" aria-label="Sides of me">
-      <button type="button" data-to="signal"><i aria-hidden="true"></i><b>01</b><span>the engineer</span></button>
-      <button type="button" data-to="taal"><i aria-hidden="true"></i><b>02</b><span>the musician</span></button>
-      <button type="button" data-to="phulkari"><i aria-hidden="true"></i><b>03</b><span>the roots</span></button>
-      <button type="button" data-to="lab"><i aria-hidden="true"></i><b>04</b><span>the experimenter</span></button>
-    </div>
   </div>
 </section>
 
 <!-- ===================== STATS ===================== -->
-<section class="stats-band" aria-label="At a glance" data-mode="lab">
+<section class="stats-band" aria-label="At a glance">
   <div class="wrap">
     <dl class="stats" data-reveal>
       <div class="stat"><dt>CGPA, B.Tech Computer Engg.</dt><dd><span data-count="9.42" data-decimals="2">9.42</span><small>/10</small></dd></div>
@@ -237,7 +211,7 @@
 </section>
 
 <!-- ===================== FINDINGS (pinned horizontal scroll on desktop) ===================== -->
-<section class="findings-sec" id="findings" data-mode="lab">
+<section class="findings-sec" id="findings">
   <div class="findings-pin">
     <div class="wrap findings-head">
       <div>
@@ -294,7 +268,7 @@
 </section>
 
 <!-- ===================== WORK ===================== -->
-<section class="section" id="work" data-mode="signal">
+<section class="section" id="work">
   <div class="wrap">
     <header class="section-head">
       <p class="kicker"><span class="kicker-n">02</span><span class="scramble" data-text="Selected work">Selected work</span></p>
@@ -446,21 +420,16 @@
 </section>
 
 <!-- ===================== MARQUEE ===================== -->
-<section class="marquee-band" aria-hidden="true" data-mode="phulkari">
+<section class="marquee-band" aria-hidden="true">
   <div class="marquee" data-dir="-1">
     <div class="marquee-track">
       <span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Hugging Face</span><span>RAG</span><span>Docker</span><span>Isaac Lab</span><span>ONNX Runtime</span><span>SQL</span><span>C++</span>
     </div>
   </div>
-  <div class="marquee marquee-alt" data-dir="1">
-    <div class="marquee-track">
-      <span>evaluation design</span><span>abstention</span><span>prompt-injection containment</span><span>domain shift</span><span>imitation learning</span><span>FFT</span><span>least privilege</span>
-    </div>
-  </div>
 </section>
 
 <!-- ===================== EXPERIENCE ===================== -->
-<section class="section" id="experience" data-mode="taal">
+<section class="section" id="experience">
   <div class="wrap">
     <header class="section-head">
       <p class="kicker"><span class="kicker-n">03</span><span class="scramble" data-text="Experience">Experience</span></p>
@@ -508,7 +477,7 @@
 </section>
 
 <!-- ===================== PUBLICATIONS ===================== -->
-<section class="section" id="publications" data-mode="lab">
+<section class="section" id="publications">
   <div class="wrap narrow">
     <header class="section-head">
       <p class="kicker"><span class="kicker-n">04</span><span class="scramble" data-text="Publications">Publications</span></p>
@@ -533,7 +502,7 @@
 </section>
 
 <!-- ===================== SKILLS ===================== -->
-<section class="section section-tight" id="skills" aria-labelledby="skillsTitle" data-mode="phulkari">
+<section class="section section-tight" id="skills" aria-labelledby="skillsTitle">
   <div class="wrap">
     <header class="section-head">
       <p class="kicker"><span class="kicker-n">05</span><span class="scramble" data-text="Toolkit">Toolkit</span></p>
@@ -569,7 +538,7 @@
 </section>
 
 <!-- ===================== ABOUT ===================== -->
-<section class="section" id="about" data-mode="taal">
+<section class="section" id="about">
   <div class="wrap">
     <header class="section-head">
       <p class="kicker"><span class="kicker-n">06</span><span class="scramble" data-text="About">About</span></p>
@@ -614,19 +583,12 @@
 </section>
 
 <!-- ===================== CONTACT ===================== -->
-<section class="section contact" id="contact" data-mode="signal">
+<section class="section contact" id="contact">
   <div class="wrap">
     <div class="contact-card" id="contactCard">
       <div class="contact-glow" id="contactGlow" aria-hidden="true"></div>
       <p class="kicker"><span class="kicker-n">07</span><span class="scramble" data-text="Contact">Contact</span></p>
-      <h2 class="contact-title" aria-label="Let's build something that knows when to say no.">
-        <span class="shift" id="contactShift" aria-hidden="true">
-          <span class="shift-v is-on" data-v="signal" data-mode="signal">Let's build something that <em>knows when to say no.</em></span>
-          <span class="shift-v" data-v="taal" data-mode="taal">Let's build something that <em>knows when to say no.</em></span>
-          <span class="shift-v" data-v="phulkari" data-mode="phulkari">Let's build something that <em>knows when to say no.</em></span>
-          <span class="shift-v" data-v="lab" data-mode="lab">Let's build something that <em>knows when to say no.</em></span>
-        </span>
-      </h2>
+      <h2 class="contact-title split-lines">Let's build something that <em>knows when to say no.</em></h2>
       <p class="section-lede" data-reveal>Graduating in 2027. Happy to talk about AI and software engineering roles, research, or anything on this page.</p>
 
       <div class="contact-actions" data-reveal>
@@ -648,11 +610,11 @@
 
 </main>
 
-<footer class="footer" data-mode="signal">
+<footer class="footer">
   <div class="wordmark" aria-hidden="true"><span id="wordmark">JUJHAAR</span></div>
   <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Jujhaar Singh Aidhen</p>
-    <p class="muted">Four people, one portfolio. Hand-built, no tracking. <a class="text-link" href="https://github.com/JSA-Masterchief/JSA-Masterchief.github.io" target="_blank" rel="noopener">Source</a></p>
+    <p class="muted">Hand-built. No tracking. <a class="text-link" href="https://github.com/JSA-Masterchief/JSA-Masterchief.github.io" target="_blank" rel="noopener">Source</a></p>
   </div>
 </footer>
 
@@ -668,7 +630,6 @@
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
 <script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
 <script src="anim.js" defer></script>
 </body>
 </html>

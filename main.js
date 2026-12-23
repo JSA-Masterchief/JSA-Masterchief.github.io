@@ -173,7 +173,7 @@
   var running = false, onScreen = false, raf = 0, frame = 0;
   function resize() {
     var r = canvas.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = 1;                      // 1x: a trace this thin gains nothing from more
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -210,16 +210,16 @@
       ctx.stroke();
     }
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(212,255,90,0.16)'; ctx.lineWidth = 5; trace();
-    ctx.strokeStyle = '#d4ff5a'; ctx.lineWidth = 1.5; trace();
+    ctx.strokeStyle = 'rgba(201,164,92,0.16)'; ctx.lineWidth = 5; trace();
+    ctx.strokeStyle = '#c9a45c'; ctx.lineWidth = 1.5; trace();
 
     ctx.strokeStyle = 'rgba(255,255,255,0.08)';
     ctx.beginPath(); ctx.moveTo(pad, sBot + 0.5); ctx.lineTo(W - pad, sBot + 0.5); ctx.stroke();
     var bw = (W - 2 * pad) / BINS;
     var sh = sBot - sTop;
     var grad = ctx.createLinearGradient(0, sTop, 0, sBot);
-    grad.addColorStop(0, 'rgba(212,255,90,0.95)');
-    grad.addColorStop(1, 'rgba(212,255,90,0.18)');
+    grad.addColorStop(0, 'rgba(201,164,92,0.95)');
+    grad.addColorStop(1, 'rgba(201,164,92,0.18)');
     ctx.fillStyle = grad;
     var peak = 1, peakV = 0;
     for (i = 1; i < BINS; i++) {
@@ -243,12 +243,15 @@
     ctx.textAlign = 'left'; ctx.fillText('0', pad + 2, H - 6);
   }
 
-  function loop() {
+  var lastDraw = 0;
+  function loop(now) {
     if (!running) return;
-    push(STEP);
+    raf = requestAnimationFrame(loop);
+    if (now - lastDraw < 33) return;          // ~30fps is plenty for a scope trace
+    lastDraw = now;
+    push(STEP * 2);
     if ((frame++ & 1) === 0) fft();
     draw();
-    raf = requestAnimationFrame(loop);
   }
   function start() { if (!running && !reduceMotion && onScreen && !document.hidden) { running = true; raf = requestAnimationFrame(loop); } }
   function stop() { running = false; cancelAnimationFrame(raf); }
