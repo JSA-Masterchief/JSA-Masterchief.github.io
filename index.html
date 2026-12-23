@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jujhaar Singh Aidhen — AI &amp; Software Engineer</title>
+<meta name="description" content="I build AI systems, then measure where they break. Retrieval-augmented assistants, LLM evaluation, robot policy learning and Python services with real test suites. Final-year Computer Engineering, CGPA 9.42.">
+<meta name="author" content="Jujhaar Singh Aidhen">
+<link rel="canonical" href="https://jsa-masterchief.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jsa-masterchief.github.io/">
+<meta property="og:title" content="Jujhaar Singh Aidhen — AI &amp; Software Engineer">
+<meta property="og:description" content="I build AI systems, then measure where they break. RAG, LLM evaluation, robot learning, and production Python.">
+<meta property="og:image" content="https://jsa-masterchief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jujhaar Singh Aidhen — I build AI systems, then measure where they break.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jujhaar Singh Aidhen — AI &amp; Software Engineer">
+<meta name="twitter:description" content="I build AI systems, then measure where they break.">
+<meta name="twitter:image" content="https://jsa-masterchief.github.io/assets/og.png">
+
+<meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<script>
+  // Runs before first paint: no flash of the wrong theme, and reveal
+  // animations only hide content when JS is actually running.
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jujhaar Singh Aidhen",
+  "jobTitle": "AI and Software Engineer",
+  "url": "https://jsa-masterchief.github.io/",
+  "image": "https://jsa-masterchief.github.io/assets/portrait.jpg",
+  "email": "mailto:jujhaarsa@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vishwakarma University" },
+  "sameAs": [
+    "https://www.linkedin.com/in/jujhaar-singh-aidhen",
+    "https://github.com/JSA-Masterchief"
+  ],
+  "knowsAbout": ["Retrieval-augmented generation", "LLM evaluation", "Prompt-injection mitigation", "Imitation learning", "Reinforcement learning", "FastAPI", "PyTorch", "Signal processing"]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Jujhaar Singh Aidhen, back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor" opacity=".12"/><path d="M5 17h4l2.5-7 4 13 3.5-10 2 4H27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">Jujhaar Singh Aidhen</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#findings">Findings</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#about">About</a>
+      <a class="nav-links-cta" href="#contact">Get in touch</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-sm btn-primary nav-cta" href="#contact">Get in touch</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow load-in" style="--d:0"><span class="dot"></span>AI &amp; Software Engineer · Pune, India</p>
+
+      <h1 class="hero-title">
+        <span class="line"><span class="word load-in" style="--d:1">I</span> <span class="word load-in" style="--d:2">build</span> <span class="word load-in" style="--d:3">AI</span> <span class="word load-in" style="--d:4">systems,</span></span>
+        <span class="line"><span class="word load-in" style="--d:5">then</span> <span class="word load-in" style="--d:6">measure</span></span>
+        <span class="line"><em class="word load-in accent-word" style="--d:7">where</em> <em class="word load-in accent-word" style="--d:8">they</em> <em class="word load-in accent-word" style="--d:9">break.</em></span>
+      </h1>
+
+      <p class="lede load-in" style="--d:10">
+        Final-year Computer Engineering student building AI-enabled software end to end: document-grounded
+        assistants that cite their sources, evaluation harnesses that find where models fail, and Python
+        services with real test suites. Most drawn to where AI meets security — access-aware retrieval,
+        prompt-injection containment, and knowing when a system should <span class="hl">decline to answer</span>.
+      </p>
+
+      <div class="hero-ctas load-in" style="--d:11">
+        <a class="btn btn-primary magnetic" href="#work">
+          See the work
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/jujhaar-singh-aidhen" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/JSA-Masterchief" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <figure class="scope load-in" style="--d:6">
+      <div class="scope-head">
+        <span class="scope-live"><span class="rec"></span>LIVE</span>
+        <span class="scope-title">bearing vibration · simulated</span>
+        <span class="scope-meta">FFT 256 · Hann</span>
+      </div>
+      <canvas id="scope" role="img" aria-label="Animated oscilloscope showing a simulated bearing vibration signal and its frequency spectrum"></canvas>
+      <figcaption class="scope-foot">
+        <span>time domain</span>
+        <span class="scope-arrow" aria-hidden="true">→</span>
+        <span>spectrum, computed live in your browser</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats reveal">
+      <div class="stat"><dt>CGPA, B.Tech Computer Engg.</dt><dd><span data-count="9.42" data-decimals="2">9.42</span><small>/10</small></dd></div>
+      <div class="stat"><dt>Peer-reviewed publications</dt><dd><span data-count="2">2</span><small>Wiley · IEEE</small></dd></div>
+      <div class="stat"><dt>Industrial internships</dt><dd><span data-count="2">2</span><small>ML · IoT</small></dd></div>
+      <div class="stat"><dt>RL training steps, one policy</dt><dd><small class="pre">~</small><span data-count="150">150</span><small>M</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===================== FINDINGS ===================== -->
+<section class="section" id="findings">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker-n">01</span>Findings</p>
+      <h2>Results that <em>argued back.</em></h2>
+      <p class="section-lede">Most of my projects end with a number I did not expect. These are the ones that changed what I built next.</p>
+    </header>
+
+    <div class="findings">
+      <article class="finding reveal spot" style="--i:0">
+        <p class="finding-num"><span data-count="14">14</span>%<span class="arrow">→</span><span data-count="4">4</span>%</p>
+        <p class="finding-text">Retrieval made answers better — and collapsed the model's willingness to say <q>I don't know</q>. Relevant-but-wrong passages gave it material to confabulate from.</p>
+        <p class="finding-src">RAG Abstention Benchmark</p>
+      </article>
+      <article class="finding reveal spot" style="--i:1">
+        <p class="finding-num"><span data-count="100">100</span>%</p>
+        <p class="finding-text">The score of a 1-nearest-neighbour classifier — which cannot generalise at all — on the standard CWRU bearing protocol. The benchmark was measuring leakage.</p>
+        <p class="finding-src">Bearing Fault Diagnosis</p>
+      </article>
+      <article class="finding reveal spot" style="--i:2">
+        <p class="finding-num">~<span data-count="70">70</span>%</p>
+        <p class="finding-text">Of requests hijacked by one poisoned document that all staff could read. That single measurement moved injection screening to ingest time.</p>
+        <p class="finding-src">Access-Governed RAG Assistant</p>
+      </article>
+      <article class="finding reveal spot" style="--i:3">
+        <p class="finding-num"><span data-count="39">39</span>%<span class="arrow">→</span><span data-count="76">76</span>%</p>
+        <p class="finding-text">A camera-only robot policy, after I found a preprocessing bug that had flattened every image across seven training runs.</p>
+        <p class="finding-src">Isaac Lab policy learning</p>
+      </article>
+      <article class="finding reveal spot" style="--i:4">
+        <p class="finding-num finding-word">3rd</p>
+        <p class="finding-text">Where the grounding check I expected to win actually placed — behind the model's own token log-probability. I reported it against my own hypothesis.</p>
+        <p class="finding-src">RAG Abstention Benchmark</p>
+      </article>
+      <article class="finding reveal spot" style="--i:5">
+        <p class="finding-num finding-word">idle &gt; finish</p>
+        <p class="finding-text">An RL reward that paid more for idling than for completing the task. Found, fixed, and turned into a training-gate check so finishing must beat stalling.</p>
+        <p class="finding-src">Isaac Lab policy learning</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORK ===================== -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker-n">02</span>Selected work</p>
+      <h2>Things I've <em>built and measured.</em></h2>
+    </header>
+
+    <div class="bento">
+
+      <article class="card span-4 reveal spot" style="--i:0">
+        <div class="card-top">
+          <span class="tag tag-accent">AI security</span>
+          <a class="card-link" href="https://github.com/JSA-Masterchief/rag-abstain" target="_blank" rel="noopener" aria-label="Access-Governed RAG Assistant on GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>Access-Governed RAG Assistant</h3>
+        <p class="card-text">A document-grounded assistant that answers only from what the asking identity may read — least privilege enforced <strong>inside the retriever</strong>, because filtering afterwards still leaks through ranking.</p>
+        <ul class="points">
+          <li>Indirect prompt injection contained by screening documents before generation and bounding output with a validated schema — an injected instruction has nowhere to write to.</li>
+          <li>Every request audited to SQL; latency, token, cost and abstention metrics derived from that log alone, so the dashboard and the compliance record cannot disagree.</li>
+        </ul>
+        <div class="card-foot">
+          <div class="chips"><span>FastAPI</span><span>Pydantic</span><span>SQLite</span><span>Docker</span><span>GitHub Actions</span></div>
+          <span class="metric"><b data-count="70">70</b> tests</span>
+        </div>
+      </article>
+
+      <article class="card span-2 reveal spot" style="--i:1">
+        <div class="card-top">
+          <span class="tag">LLM evaluation</span>
+          <a class="card-link" href="https://github.com/JSA-Masterchief/rag-abstain" target="_blank" rel="noopener" aria-label="RAG Abstention Benchmark on GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>Does Retrieval Teach Models to Lie?</h3>
+        <p class="card-text">Hybrid BM25 + dense retrieval with reciprocal rank fusion, benchmarked on the half of SQuAD v2 most evaluations skip: unanswerable questions.</p>
+        <div class="delta" style="--max:16" role="img" aria-label="Abstention rate: 14 percent without retrieval, 4 percent with retrieval">
+          <p class="delta-cap">Abstention on unanswerable questions</p>
+          <div class="delta-row"><span>Closed-book</span><div class="delta-track"><i class="delta-bar is-before" style="--v:14"></i></div><b>14%</b></div>
+          <div class="delta-row"><span>With retrieval</span><div class="delta-track"><i class="delta-bar is-bad" style="--v:4"></i></div><b>4%</b></div>
+        </div>
+      </article>
+
+      <article class="card span-3 reveal spot" style="--i:2">
+        <div class="card-top">
+          <span class="tag">Robot learning</span>
+          <span class="card-note">Code private</span>
+        </div>
+        <h3>Robot Manipulation Policies in NVIDIA Isaac Lab</h3>
+        <p class="card-text">End-to-end imitation learning to 48/48 sequential tasks, a PPO policy across <strong>1,024 parallel environments</strong>, and a camera-only student distilled with DAgger.</p>
+        <div class="delta" style="--max:100" role="img" aria-label="Camera-only student task completion: 39 percent before fixes, 76 percent after">
+          <p class="delta-cap">Camera-only student, tasks completed</p>
+          <div class="delta-row"><span>Before fixes</span><div class="delta-track"><i class="delta-bar is-before" style="--v:39"></i></div><b>39%</b></div>
+          <div class="delta-row"><span>After</span><div class="delta-track"><i class="delta-bar" style="--v:76"></i></div><b>76%</b></div>
+        </div>
+        <div class="chips"><span>PyTorch</span><span>Isaac Lab</span><span>robomimic</span><span>rsl_rl</span><span>W&amp;B</span></div>
+      </article>
+
+      <article class="card span-3 reveal spot" style="--i:3">
+        <div class="card-top">
+          <span class="tag">ML evaluation</span>
+          <a class="card-link" href="https://github.com/JSA-Masterchief/bearing-shift" target="_blank" rel="noopener" aria-label="Bearing Fault Diagnosis on GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>Bearing Fault Diagnosis Under Domain Shift</h3>
+        <p class="card-text">Rebuilt evaluation to split on provenance and found the shift that bites: unseen fault severity. Deployed with ONNX at <strong>1.8 ms per window — 194× real time.</strong></p>
+        <div class="delta" style="--max:100" role="img" aria-label="Accuracy on unseen fault severity: 58.8 percent from raw spectra, 75.7 percent from physics-informed features">
+          <p class="delta-cap">Accuracy on unseen fault severity</p>
+          <div class="delta-row"><span>Raw spectra</span><div class="delta-track"><i class="delta-bar is-before" style="--v:58.8"></i></div><b>58.8%</b></div>
+          <div class="delta-row"><span>Defect-band features</span><div class="delta-track"><i class="delta-bar" style="--v:75.7"></i></div><b>75.7%</b></div>
+        </div>
+        <div class="chips"><span>scikit-learn</span><span>PyTorch</span><span>SciPy</span><span>ONNX Runtime</span></div>
+      </article>
+
+      <article class="card span-2 reveal spot" style="--i:4">
+        <div class="card-top">
+          <span class="tag">Desktop app</span>
+          <a class="card-link" href="https://github.com/JSA-Masterchief/ytdlp-gui" target="_blank" rel="noopener" aria-label="yt-dlp GUI on GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>yt-dlp GUI</h3>
+        <p class="card-text">A shipped cross-platform desktop app: concurrent download queue, a self-updater that verifies wheels against PyPI's published SHA-256, and a one-file 40 MB Windows build.</p>
+        <div class="mini-stats">
+          <div><b data-count="6400" data-sep="1">6,400</b><span>lines</span></div>
+          <div><b data-count="48">48</b><span>modules</span></div>
+          <div><b data-count="528">528</b><span>tests</span></div>
+        </div>
+        <div class="chips"><span>PySide6</span><span>pytest</span><span>PyInstaller</span></div>
+      </article>
+
+      <article class="card span-2 reveal spot" style="--i:5">
+        <div class="card-top">
+          <span class="tag tag-live"><span class="live-dot"></span>Live site</span>
+          <a class="card-link" href="https://jsa-masterchief.github.io/DSA-Visualized/" target="_blank" rel="noopener" aria-label="Open DSA Visualized">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>DSA Visualized</h3>
+        <p class="card-text">Step-through animations for 242 algorithm problems across 24 topics. Every frame is printed by the C++ solution itself, and a check confirms each trace reproduces byte for byte.</p>
+        <div class="card-foot">
+          <div class="chips"><span>C++</span><span>JavaScript</span></div>
+          <a class="text-link" href="https://github.com/JSA-Masterchief/DSA-Visualized" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="card span-2 reveal spot" style="--i:6">
+        <div class="card-top">
+          <span class="tag tag-live"><span class="live-dot"></span>Live site</span>
+          <a class="card-link" href="https://jsa-masterchief.github.io/vectr/" target="_blank" rel="noopener" aria-label="Open Vectr">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>Vectr</h3>
+        <p class="card-text">A real-time flight tracker on live ADS-B data: a static site whose only backend is a host-restricted Cloudflare Worker, with dead-reckoned motion between position fixes.</p>
+        <div class="card-foot">
+          <div class="chips"><span>JavaScript</span><span>Leaflet</span><span>Workers</span></div>
+          <a class="text-link" href="https://github.com/JSA-Masterchief/vectr" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="card span-3 reveal spot" style="--i:7">
+        <div class="card-top">
+          <span class="tag">Statistics</span>
+          <a class="card-link" href="https://github.com/JSA-Masterchief/ab-guard" target="_blank" rel="noopener" aria-label="ab-guard on GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3>ab-guard — How Often A/B Tests Lie</h3>
+        <p class="card-text">Simulates A/A tests, where the true effect is exactly zero, and counts the false winners — so each analysis method's real error rate is measured rather than assumed. Covers peeking inflation and Wilson intervals.</p>
+        <div class="chips"><span>Python</span><span>Simulation</span><span>Statistics</span></div>
+      </article>
+
+      <article class="card span-3 reveal spot" style="--i:8">
+        <div class="card-top">
+          <span class="tag">Embedded security</span>
+          <span class="card-note">Teaching rig</span>
+        </div>
+        <h3>Vulnerable IoT Security Demonstrator</h3>
+        <p class="card-text">An intentionally vulnerable ESP32 web server reproducing six real attack classes — SQL injection, IDOR, RCE, credential exposure, path traversal and port scanning — paired with a real-time defence console doing IP blocking and threat scoring.</p>
+        <div class="chips"><span>ESP32</span><span>C++</span><span>Python</span></div>
+      </article>
+
+    </div>
+
+    <p class="more reveal">More on <a class="text-link" href="https://github.com/JSA-Masterchief" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section" id="experience">
+  <div class="wrap narrow">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker-n">03</span>Experience</p>
+      <h2>Industrial <em>internships.</em></h2>
+    </header>
+
+    <ol class="timeline" id="timeline">
+      <li class="tl-item reveal" style="--i:0">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-when">Jan 2026 — Dec 2026</p>
+        <h3>Machine Learning &amp; IoT Intern</h3>
+        <p class="tl-org">CYRUS Vibrations · Pune</p>
+        <p class="tl-text">Built a cloud-connected condition-monitoring system for industrial vibratory feeders on Raspberry Pi: sensor integration, logging, the feature pipeline used for fault detection, and a remote operator dashboard.</p>
+        <div class="chips"><span>Raspberry Pi</span><span>Python</span><span>Feature pipelines</span><span>Dashboards</span></div>
+      </li>
+      <li class="tl-item reveal" style="--i:1">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-when">Oct 2025 — Mar 2026</p>
+        <h3>IoT &amp; Embedded Systems Intern</h3>
+        <p class="tl-org">Wilo Mather &amp; Platt Pumps · Pune</p>
+        <p class="tl-text">Developed a Raspberry Pi and MPU6050 system for real-time pump vibration monitoring, and analysed vibration for early fault detection using time-domain and spectral indicators of bearing wear and imbalance.</p>
+        <div class="chips"><span>MPU6050</span><span>FFT</span><span>Spectral analysis</span><span>Real-time DAQ</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section class="section" id="publications">
+  <div class="wrap narrow">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker-n">04</span>Publications</p>
+      <h2>Peer-reviewed <em>work.</em></h2>
+    </header>
+
+    <div class="pubs">
+      <a class="pub reveal spot" style="--i:0" href="https://doi.org/10.1002/9781394307340.ch16" target="_blank" rel="noopener">
+        <span class="pub-venue">Wiley · 2026 · Book chapter</span>
+        <span class="pub-title">Smart Nanomaterials: Revolutionizing Drug Delivery Strategies</span>
+        <span class="pub-in">In <i>Micro and Nano Semiconductor Devices for Digital, Analog and Sensor Design</i></span>
+        <span class="pub-doi">DOI 10.1002/9781394307340.ch16 <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pub reveal spot" style="--i:1" href="https://doi.org/10.1109/ICICIS65613.2025.11371078" target="_blank" rel="noopener">
+        <span class="pub-venue">IEEE · 2025 · Conference paper</span>
+        <span class="pub-title">An AI-Integrated Approach to Nano-Based Drug Delivery Systems</span>
+        <span class="pub-in">2nd Intl. Conf. on Integration of Computational Intelligent Systems (ICICIS)</span>
+        <span class="pub-doi">DOI 10.1109/ICICIS65613.2025.11371078 <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="section section-tight" id="skills" aria-labelledby="skillsTitle">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Hugging Face</span><span>RAG</span><span>BM25 + dense retrieval</span><span>Docker</span><span>Isaac Lab</span><span>ONNX Runtime</span><span>SQL</span><span>C++</span><span>GitHub Actions</span><span>scikit-learn</span><span>PySide6</span><span>ESP32</span><span>FFT</span>
+      <span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Hugging Face</span><span>RAG</span><span>BM25 + dense retrieval</span><span>Docker</span><span>Isaac Lab</span><span>ONNX Runtime</span><span>SQL</span><span>C++</span><span>GitHub Actions</span><span>scikit-learn</span><span>PySide6</span><span>ESP32</span><span>FFT</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sr-only" id="skillsTitle">Skills</h2>
+    <div class="skills">
+      <div class="skill-group reveal" style="--i:0">
+        <h3>AI &amp; LLMs</h3>
+        <p>Retrieval-augmented generation (hybrid BM25 + dense, reciprocal rank fusion) · prompt engineering · tool-use and agent patterns · structured output validation · LLM evaluation and benchmarking · abstention and selective prediction · prompt-injection mitigation · embeddings and semantic search</p>
+      </div>
+      <div class="skill-group reveal" style="--i:1">
+        <h3>Machine Learning</h3>
+        <p>PyTorch · scikit-learn · Hugging Face Transformers · NumPy · SciPy · pandas · ONNX Runtime · Hydra · Weights &amp; Biases · CNNs, LSTMs · evaluation design · domain adaptation · quantisation · latency profiling</p>
+      </div>
+      <div class="skill-group reveal" style="--i:2">
+        <h3>Backend &amp; Tooling</h3>
+        <p>FastAPI · REST APIs · Pydantic · SQLite · pytest · Docker · GitHub Actions · Git · Linux · CLI tooling · PySide6/Qt · PyInstaller</p>
+      </div>
+      <div class="skill-group reveal" style="--i:3">
+        <h3>Robotics &amp; Simulation</h3>
+        <p>NVIDIA Isaac Sim / Isaac Lab · robomimic · LeRobot · rsl_rl · imitation and reinforcement learning · teacher–student distillation · motion planning · inverse kinematics</p>
+      </div>
+      <div class="skill-group reveal" style="--i:4">
+        <h3>Signals &amp; Embedded</h3>
+        <p>FFT · envelope and order analysis · real-time data acquisition · multithreading · Raspberry Pi · ESP32</p>
+      </div>
+      <div class="skill-group reveal" style="--i:5">
+        <h3>Languages</h3>
+        <p>Python · SQL · C · C++ · Bash · JSON</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker-n">05</span>About</p>
+      <h2>A little more <em>context.</em></h2>
+    </header>
+
+    <div class="about">
+      <div class="about-photo reveal">
+        <img src="assets/portrait.jpg" alt="Portrait of Jujhaar Singh Aidhen" width="358" height="358" loading="lazy">
+        <span class="about-ring" aria-hidden="true"></span>
+      </div>
+
+      <div class="about-body">
+        <p class="about-lede reveal">I like the moment a measurement contradicts the plan. My best work has come from building the evaluation first, trusting it over my own expectations, and changing direction when it says so — even when that means reporting that my favourite idea came third.</p>
+
+        <div class="about-grid">
+          <div class="about-card reveal" style="--i:0">
+            <h3>Education</h3>
+            <p class="about-strong">B.Tech, Computer Engineering</p>
+            <p>Vishwakarma University, Pune · 2023 — 2027</p>
+            <p class="about-accent">CGPA 9.42 / 10 <span class="muted">(through semester 6)</span></p>
+            <p class="muted small">Class X (CBSE) 94.4% · Class XII (CBSE) 79.4% · Kendriya Vidyalaya Army Area, Pune</p>
+          </div>
+          <div class="about-card reveal" style="--i:1">
+            <h3>Certifications</h3>
+            <ul class="plain">
+              <li>Advent of Cyber 2025 — TryHackMe</li>
+              <li>Machine Learning with Python · Data Analysis with Python — freeCodeCamp</li>
+              <li>Career Essentials in Generative AI — Microsoft</li>
+              <li>Python and Artificial Intelligence — AWS, Google, Microsoft</li>
+            </ul>
+          </div>
+          <div class="about-card reveal" style="--i:2">
+            <h3>Beyond code</h3>
+            <p><span class="about-strong">Visharad in Tabla</span>, a bachelor's-equivalent qualification in Indian classical percussion.</p>
+            <p class="muted">Speaks English, Hindi, Punjabi and German.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <p class="kicker"><span class="kicker-n">06</span>Contact</p>
+      <h2 class="contact-title">Let's build something that <em>knows when to say no.</em></h2>
+      <p class="section-lede">Graduating in 2027. Happy to talk about AI and software engineering roles, research, or anything on this page.</p>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary btn-lg magnetic" href="mailto:jujhaarsa@gmail.com">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          jujhaarsa@gmail.com
+        </a>
+        <button class="btn btn-ghost btn-lg" id="copyEmail" type="button" data-email="jujhaarsa@gmail.com">Copy email</button>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/jujhaar-singh-aidhen" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/JSA-Masterchief" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <span class="muted">Pune, India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Jujhaar Singh Aidhen</p>
+    <p class="muted">Hand-built: no framework, no tracking. <a class="text-link" href="https://github.com/JSA-Masterchief/JSA-Masterchief.github.io" target="_blank" rel="noopener">Source</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
